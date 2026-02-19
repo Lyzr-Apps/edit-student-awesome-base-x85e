@@ -1,0 +1,84 @@
+{
+  "workflow": "CreatorFlow - Video Editor Productivity & Agency Hub",
+  "pattern": "Manager-Subagent + Independent Agent (Hybrid)",
+  "agents": {
+    "notion_task_agent": {
+      "agent_id": "6996ba75a70005839efd8688",
+      "name": "Notion Task Agent",
+      "type": "sub-agent",
+      "role": "Notion Integration Specialist",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["notion"],
+      "tool_actions": [
+        "NOTION_CREATE_NOTION_PAGE",
+        "NOTION_UPDATE_PAGE",
+        "NOTION_INSERT_ROW_DATABASE",
+        "NOTION_UPDATE_ROW_DATABASE",
+        "NOTION_QUERY_DATABASE",
+        "NOTION_SEARCH_NOTION_PAGE"
+      ],
+      "managed_by": "6996ba92910fdc0fc93efe64"
+    },
+    "calendar_deadline_agent": {
+      "agent_id": "6996ba757a21c1635e918e6a",
+      "name": "Calendar Deadline Agent",
+      "type": "sub-agent",
+      "role": "Google Calendar Scheduling Specialist",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["googlecalendar"],
+      "tool_actions": [
+        "GOOGLECALENDAR_CREATE_EVENT",
+        "GOOGLECALENDAR_FIND_EVENT",
+        "GOOGLECALENDAR_UPDATE_EVENT",
+        "GOOGLECALENDAR_DELETE_EVENT",
+        "GOOGLECALENDAR_LIST_CALENDARS"
+      ],
+      "managed_by": "6996ba92910fdc0fc93efe64"
+    },
+    "workspace_coordinator": {
+      "agent_id": "6996ba92910fdc0fc93efe64",
+      "name": "Workspace Coordinator",
+      "type": "manager",
+      "role": "Workspace Orchestration Manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [
+        {
+          "agent_id": "6996ba75a70005839efd8688",
+          "name": "Notion Task Agent"
+        },
+        {
+          "agent_id": "6996ba757a21c1635e918e6a",
+          "name": "Calendar Deadline Agent"
+        }
+      ]
+    },
+    "insights_summary_agent": {
+      "agent_id": "6996ba9343854f9a9f502ddb",
+      "name": "Insights & Summary Agent",
+      "type": "independent",
+      "role": "Analytics and Insights Specialist",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "tools": [],
+      "managed_agents": []
+    }
+  },
+  "agent_ids": [
+    "6996ba75a70005839efd8688",
+    "6996ba757a21c1635e918e6a",
+    "6996ba92910fdc0fc93efe64",
+    "6996ba9343854f9a9f502ddb"
+  ]
+}

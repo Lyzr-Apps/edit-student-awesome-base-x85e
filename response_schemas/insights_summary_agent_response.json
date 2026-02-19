@@ -1,0 +1,34 @@
+{
+  "agent_name": "Insights & Summary Agent",
+  "agent_id": "6996ba9343854f9a9f502ddb",
+  "description": "Analyzes all tracked data (learning progress, work output, earnings, spending, project statuses) provided via the UI context and generates trend summaries, productivity scores, and actionable recommendations for CreatorFlow.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "message": "string",
+    "data": {
+      "actions_taken": [
+        "string"
+      ],
+      "details": "string",
+      "recommendations": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "Status of the operation: success, error, or partial",
+    "message": "Human-readable summary of what was done",
+    "data": {
+      "actions_taken": [
+        "sample string"
+      ],
+      "details": "Detailed information about the results",
+      "recommendations": [
+        "sample string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "agent_name": "Notion Task Agent",
+  "agent_id": "6996ba75a70005839efd8688",
+  "description": "Creates and updates Notion pages and database rows for projects, client workflows, learning milestones, earnings, and spending entries in CreatorFlow.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "message": "string",
+    "data": {
+      "actions_taken": ["string"],
+      "details": "string",
+      "recommendations": ["string"]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "message": "Successfully created a new project page in Notion for client 'Acme Corp'",
+    "data": {
+      "actions_taken": [
+        "Created Notion page: Acme Corp - Video Ad Campaign",
+        "Set fields: client_name, description, deliverables, deadline (2026-03-15), budget ($5000), status (In Progress)"
+      ],
+      "details": "A new Notion page was created in the Projects database with all required fields populated. The page includes 3 deliverables: 30s ad spot, 60s ad spot, and behind-the-scenes reel.",
+      "recommendations": [
+        "Consider adding milestone checkpoints for each deliverable",
+        "Set up a deadline reminder in Google Calendar"
+      ]
+    }
+  }
+}

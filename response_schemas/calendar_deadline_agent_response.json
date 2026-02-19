@@ -1,0 +1,32 @@
+{
+  "agent_name": "Calendar Deadline Agent",
+  "agent_id": "6996ba757a21c1635e918e6a",
+  "description": "Creates Google Calendar events for project deadlines, sets reminders for upcoming deliverables, and removes or updates events when deadlines change in CreatorFlow.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "message": "string",
+    "data": {
+      "actions_taken": ["string"],
+      "details": "string",
+      "recommendations": ["string"]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "message": "Successfully created a Google Calendar event for the Acme Corp project deadline",
+    "data": {
+      "actions_taken": [
+        "Created calendar event: 'Acme Corp - Video Ad Campaign Deadline' on 2026-03-15",
+        "Set reminder: 1 day before (2026-03-14)"
+      ],
+      "details": "A new all-day event was created on Google Calendar for March 15, 2026. A reminder notification is set for 1 day before the deadline.",
+      "recommendations": [
+        "Consider adding intermediate milestone events for each deliverable",
+        "Review calendar for potential scheduling conflicts around the deadline"
+      ]
+    }
+  }
+}
